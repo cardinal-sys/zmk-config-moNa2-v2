@@ -174,5 +174,6 @@
         #include "keymap/layers/17_ball_media.dtsi"
         #include "keymap/layers/18_ball_clip.dtsi"
         #include "keymap/layers/19_ball_undo.dtsi"
+        #include "keymap/layers/20_ball_scroll.dtsi"
     };
 };

@@ -147,6 +147,7 @@
     ball_media { layers = <17>; input-processors = <&zip_gMEDIA &tb_drop_all 0 1>; };
     ball_clip { layers = <18>; input-processors = <&zip_gCLIP &tb_drop_all 0 1>; };
     ball_undo { layers = <19>; input-processors = <&zip_gUNDO &tb_drop_all 0 1>; };
+    ball_scroll { layers = <20>; input-processors = <&zip_xy_to_scroll_mapper &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 60>; };
     mouse_cpi_up { layers = <4>;  input-processors = <&tb_drop_all 8 7 &pointer_accel>; };
     snipe_pure   { layers = <15>; input-processors = <&tb_drop_all 1 4>; };
 

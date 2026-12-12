@@ -1,0 +1,8 @@
+/* layers/20 — BALL_SCROLL: SNIPE で K を長押しする間、ボールをスクロールにする空レイヤー
+ * (中身は mona2_r.overlay の listener。Cardinal の arrows-alt-profiles L15 の移植) */
+
+BALL_SCROLL {
+    bindings = <
+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+    >;
+};
