@@ -117,6 +117,10 @@
         zip_gA: zip_gA { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; stroke-size = <60>; movement-threshold = <6>; idle-timeout-ms = <110>; gesture-cooldown-ms = <130>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&gA_up>; }; down { pattern = <GESTURE_DOWN>; bindings = <&gA_down>; }; left { pattern = <GESTURE_LEFT>; bindings = <&gA_left>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&gA_right>; }; };
         zip_gD: zip_gD { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; stroke-size = <60>; movement-threshold = <6>; idle-timeout-ms = <110>; gesture-cooldown-ms = <130>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&gD_up>; }; down { pattern = <GESTURE_DOWN>; bindings = <&gD_down>; }; left { pattern = <GESTURE_LEFT>; bindings = <&gD_left>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&gD_right>; }; };
         zip_gW: zip_gW { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; stroke-size = <60>; movement-threshold = <6>; idle-timeout-ms = <110>; gesture-cooldown-ms = <130>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&gW_up>; }; down { pattern = <GESTURE_DOWN>; bindings = <&gW_down>; }; left { pattern = <GESTURE_LEFT>; bindings = <&gW_left>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&gW_right>; }; };
+        /* G 長押し (layer 6): 左=英数 / 右=かな / 上=強制終了 / 下=画面ロック (Cardinal の arrows-profiles 移植)。
+         * ジェスチャの on/off 通知キューは 8 件までなので、9 個目は always-active にする
+         * (ball の入力は下の listener により layer 6 の間だけ届く)。定義順は最後のままにすること。 */
+        zip_gBT: zip_gBT { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <100>; movement-threshold = <6>; idle-timeout-ms = <110>; gesture-cooldown-ms = <600>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp LG(LA(ESC))>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp LG(LC(Q))>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp LANG2>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp LANG1>; }; };
     };
 
     inertial_scroll: inertial_scroll {
@@ -134,6 +138,7 @@
     mouse_cpi_up { layers = <4>;  input-processors = <&tb_drop_all 8 7 &pointer_accel>; };
     snipe_pure   { layers = <15>; input-processors = <&tb_drop_all 1 4>; };
 
+    gesture_bt { layers = <6>;  input-processors = <&zip_gBT &tb_drop_all 0 1>; };
     gesture_e { layers = <7>;  input-processors = <&zip_gE &tb_drop_all 0 1>; };
     gesture_r { layers = <8>;  input-processors = <&zip_gR &tb_drop_all 0 1>; };
     gesture_s { layers = <9>;  input-processors = <&zip_gS &tb_drop_all 0 1>; };
