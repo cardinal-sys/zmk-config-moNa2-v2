@@ -1,0 +1,8 @@
+/* layers/18 — BALL_CLIP: MOUSE レイヤーでキーを押す間、ボール操作を切り替えるための空レイヤー
+ * (中身は mona2_r.overlay の listener。Cardinal の arrows-alt-profiles の移植) */
+
+BALL_CLIP {
+    bindings = <
+    &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+    >;
+};

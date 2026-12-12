@@ -126,6 +126,10 @@
         /* SIGN (2)=Shift+矢印 / NUM (3)=矢印 (Cardinal の arrows-profiles 移植。gBT と同じく always-active) */
         zip_gSIGN: zip_gSIGN { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <40>; movement-threshold = <2>; idle-timeout-ms = <110>; gesture-cooldown-ms = <60>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp LS(UP)>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp LS(DOWN)>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp LS(LEFT)>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp LS(RIGHT)>; }; };
         zip_gNUM: zip_gNUM { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <40>; movement-threshold = <2>; idle-timeout-ms = <110>; gesture-cooldown-ms = <60>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp UP>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp DOWN>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp LEFT>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp RIGHT>; }; };
+        /* MOUSE のキー併用: 再生系 / コピー系 / 取り消し系 */
+        zip_gMEDIA: zip_gMEDIA { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <150>; movement-threshold = <2>; idle-timeout-ms = <110>; gesture-cooldown-ms = <400>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp C_PP>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp C_STOP>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp C_PREV>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp C_NEXT>; }; };
+        zip_gCLIP: zip_gCLIP { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <120>; movement-threshold = <2>; idle-timeout-ms = <110>; gesture-cooldown-ms = <600>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp LG(A)>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp LG(V)>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp LG(X)>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp LG(C)>; }; };
+        zip_gUNDO: zip_gUNDO { compatible = "zmk,input-processor-mouse-gesture"; #input-processor-cells = <0>; always-active; stroke-size = <120>; movement-threshold = <2>; idle-timeout-ms = <110>; gesture-cooldown-ms = <600>; enable-eager-mode; up { pattern = <GESTURE_UP>; bindings = <&kp LG(Z)>; }; down { pattern = <GESTURE_DOWN>; bindings = <&kp LG(LS(Z))>; }; left { pattern = <GESTURE_LEFT>; bindings = <&kp BSPC>; }; right { pattern = <GESTURE_RIGHT>; bindings = <&kp DEL>; }; };
     };
 
     inertial_scroll: inertial_scroll {
@@ -140,6 +144,9 @@
     device = <&trackball_central>;
     input-processors = <&mouse_runtime_input_processor &pointer_accel &scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 60 &inertial_scroll>;
 
+    ball_media { layers = <17>; input-processors = <&zip_gMEDIA &tb_drop_all 0 1>; };
+    ball_clip { layers = <18>; input-processors = <&zip_gCLIP &tb_drop_all 0 1>; };
+    ball_undo { layers = <19>; input-processors = <&zip_gUNDO &tb_drop_all 0 1>; };
     mouse_cpi_up { layers = <4>;  input-processors = <&tb_drop_all 8 7 &pointer_accel>; };
     snipe_pure   { layers = <15>; input-processors = <&tb_drop_all 1 4>; };
 

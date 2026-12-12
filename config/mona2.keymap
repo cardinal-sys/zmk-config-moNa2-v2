@@ -171,5 +171,8 @@
         #include "keymap/layers/14_gesture_w.dtsi"
         #include "keymap/layers/15_snipe.dtsi"
         #include "keymap/layers/16_num_smart.dtsi"
+        #include "keymap/layers/17_ball_media.dtsi"
+        #include "keymap/layers/18_ball_clip.dtsi"
+        #include "keymap/layers/19_ball_undo.dtsi"
     };
 };
