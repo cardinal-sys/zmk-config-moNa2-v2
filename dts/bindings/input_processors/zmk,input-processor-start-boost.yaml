@@ -16,3 +16,6 @@ properties:
     type: int
     default: 200
     description: Pause length that re-arms the early first tick
+  track-remainders:
+    type: boolean
+    description: Unused, but ZMK input listener reads it from every processor
