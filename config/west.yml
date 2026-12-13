@@ -144,6 +144,10 @@ manifest:
       remote: cardinal-sys
       revision: 780dfcd
       path: modules/zmk-pointing-acceleration-alpha
+    - name: zmk-scroll-snap
+      remote: cardinal-sys
+      revision: 1f8fc86
+      path: modules/zmk-scroll-snap
     - name: zmk-listeners
       remote: cardinal-sys
       revision: c240cea
