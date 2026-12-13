@@ -143,6 +143,9 @@
     device = <&trackball_central>;
     input-processors = <&mouse_runtime_input_processor &pointer_accel &scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 60 &inertial_scroll>;
 
+    /* 通常スクロール（SCROLL 層）。Cardinal はドライバが 20 カウントで1段、加速なし。
+     * 同じになるよう、加速を通さず 1/20 にする */
+    scroll_normal { layers = <5>; input-processors = <&scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 20 &inertial_scroll>; };
     ball_media { layers = <17>; input-processors = <&zip_gMEDIA &tb_drop_all 0 1>; };
     ball_clip { layers = <18>; input-processors = <&zip_gCLIP &tb_drop_all 0 1>; };
     ball_undo { layers = <19>; input-processors = <&zip_gUNDO &tb_drop_all 0 1>; };
