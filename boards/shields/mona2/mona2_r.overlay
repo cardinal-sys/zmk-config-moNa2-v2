@@ -99,9 +99,9 @@
 };
 
 /* 軸の固定（Cardinal と同じ部品）。1/20 に縮める前の生の動きで向きを判定する。
-   X と Y が1回ずつ交互に来るので、6イベント（約3回の報告）で決める */
+   回し始めを鈍くしないため、Cardinal と同じ 3 イベントで決める */
 &zip_scroll_snap {
-    require-n-samples = <6>;
+    require-n-samples = <3>;
 };
 
 &mouse_runtime_input_processor {
@@ -151,8 +151,8 @@
     input-processors = <&mouse_runtime_input_processor &pointer_accel &scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 60 &inertial_scroll>;
 
     /* 通常スクロール（SCROLL 層）。Cardinal はドライバが 20 カウントで1段、加速なし。
-     * 計算上は 1/20 だが実機では速すぎたので 1/40（加速は通さない） */
-    scroll_normal { layers = <5>; input-processors = <&scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_snap &zip_scroll_scaler 1 40 &inertial_scroll>; };
+     * 加速は通さない。速さは実機の感覚で 1/30 */
+    scroll_normal { layers = <5>; input-processors = <&scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_snap &zip_scroll_scaler 1 30 &inertial_scroll>; };
     ball_media { layers = <17>; input-processors = <&zip_gMEDIA &tb_drop_all 0 1>; };
     ball_clip { layers = <18>; input-processors = <&zip_gCLIP &tb_drop_all 0 1>; };
     ball_undo { layers = <19>; input-processors = <&zip_gUNDO &tb_drop_all 0 1>; };
