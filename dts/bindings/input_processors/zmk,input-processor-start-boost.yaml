@@ -1,0 +1,18 @@
+description: Scroll scaler that emits the first tick early when scrolling starts
+compatible: "zmk,input-processor-start-boost"
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+  divisor:
+    type: int
+    required: true
+    description: Counts per scroll tick while scrolling
+  start-counts:
+    type: int
+    required: true
+    description: Counts needed for the first tick after a pause
+  idle-ms:
+    type: int
+    default: 200
+    description: Pause length that re-arms the early first tick

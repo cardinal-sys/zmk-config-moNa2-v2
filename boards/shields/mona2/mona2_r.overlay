@@ -109,6 +109,14 @@
 
 / {
     input_processors {
+        scroll_start_boost: scroll_start_boost {
+            compatible = "zmk,input-processor-start-boost";
+            #input-processor-cells = <0>;
+            divisor = <30>;
+            start-counts = <5>;
+            idle-ms = <200>;
+        };
+
         tb_drop_all: tb_drop_all {
             compatible = "zmk,input-processor-scaler";
             #input-processor-cells = <2>;
@@ -151,8 +159,9 @@
     input-processors = <&mouse_runtime_input_processor &pointer_accel &scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_scaler 1 60 &inertial_scroll>;
 
     /* 通常スクロール（SCROLL 層）。Cardinal はドライバが 20 カウントで1段、加速なし。
-     * 加速は通さない。速さは実機の感覚で 1/20 */
-    scroll_normal { layers = <5>; input-processors = <&scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_snap &zip_scroll_scaler 1 20 &inertial_scroll>; };
+     * 加速は通さない。速さは 30 カウントで1段。回し始めの1段だけは 5 カウントで出す
+     * （src/start_boost.c） */
+    scroll_normal { layers = <5>; input-processors = <&scroll_runtime_input_processor &zip_scroll_transform INPUT_TRANSFORM_Y_INVERT &zip_scroll_snap &scroll_start_boost &inertial_scroll>; };
     ball_media { layers = <17>; input-processors = <&zip_gMEDIA &tb_drop_all 0 1>; };
     ball_clip { layers = <18>; input-processors = <&zip_gCLIP &tb_drop_all 0 1>; };
     ball_undo { layers = <19>; input-processors = <&zip_gUNDO &tb_drop_all 0 1>; };
